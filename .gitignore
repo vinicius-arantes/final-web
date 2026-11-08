@@ -1,0 +1,27 @@
+# Node / Turbo
+node_modules/
+.turbo/
+dist/
+.angular/
+coverage/
+
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+db.test.sqlite3
+media/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Ambiente / editor
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
