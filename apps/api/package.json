@@ -1,0 +1,11 @@
+{
+  "name": "api",
+  "private": true,
+  "scripts": {
+    "py:install": "uv venv --allow-existing && uv pip install -r requirements.txt",
+    "migrate": "uv run --no-project python manage.py migrate",
+    "seed": "uv run --no-project python load.py",
+    "dev": "uv run --no-project python manage.py migrate && uv run --no-project python manage.py runserver 8000",
+    "test": "uv run --no-project python manage.py test"
+  }
+}
