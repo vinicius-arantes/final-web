@@ -13,6 +13,12 @@ e o frontend Angular (`apps/web`).
 - `pnpm --filter api migrate`
 - `pnpm --filter api seed` (⚠️ apaga e recria os dados)
 
+## Variáveis de ambiente da API
+| Variável | Padrão | Uso |
+|---|---|---|
+| `DJANGO_DB_PATH` | `apps/api/db.sqlite3` | Banco SQLite (os testes E2E usam um separado) |
+| `DJANGO_MEDIA_ROOT` | `apps/api/media` | Pasta dos PDFs enviados |
+
 ## Comandos
 - `pnpm dev`: sobe API e web
 - `pnpm test` / `pnpm test:e2e`
