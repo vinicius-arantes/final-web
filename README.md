@@ -20,5 +20,6 @@ e o frontend Angular (`apps/web`).
 | `DJANGO_MEDIA_ROOT` | `apps/api/media` | Pasta dos PDFs enviados |
 
 ## Comandos
-- `pnpm dev`: sobe API e web
+- `pnpm dev`: sobe API (http://localhost:8000) e web (http://localhost:4200)
+  - O Angular repassa `/api` e `/media` para o Django via `apps/web/proxy.conf.json`
 - `pnpm test` / `pnpm test:e2e`
