@@ -1,0 +1,16 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "tsc -p .",
+    "test:e2e": "playwright test",
+    "report": "playwright show-report",
+    "browsers:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3"
+  }
+}
