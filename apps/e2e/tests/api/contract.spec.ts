@@ -58,7 +58,7 @@ test.describe('listagens', () => {
         primeiro_membro: fk,
         segundo_membro: fk,
       });
-      expectNullOr(semestre_letivo_defesa, 'string', /^\d{4}\/[12]$/);
+      expectNullOr(semestre_letivo_defesa, 'string', /^(\d{4}\/[12])?$/);
       expectNullOr(coorientador, 'number');
       expectNullOr(arquivo, 'string');
     }
@@ -127,6 +127,18 @@ test.describe('ciclo de vida de um TCC', () => {
     expect(resp.status()).toBe(200);
     expect((await resp.json()).status_display).toBe('Aprovado');
     expect((await getJson(request, `/api/tccs/${tccId}/`)).status).toBe(STATUS.APROVADO);
+  });
+
+  test('multipart: string vazia vira null na FK, mas continua vazia no choice', async ({ request }) => {
+    // Comportamento do DRF que o front (tccParaFormData) precisa respeitar
+    const resp = await request.patch(`/api/tccs/${tccId}/`, {
+      multipart: { coorientador: '', semestre_letivo_defesa: '' },
+    });
+    expect(resp.status(), await resp.text()).toBe(200);
+    const tcc = await resp.json();
+    expect(tcc.coorientador).toBeNull();
+    expect(tcc.semestre_letivo_defesa).toBe('');
+    expect(tcc.arquivo, 'PATCH sem arquivo mantém o PDF').toBe(arquivoUrl);
   });
 
   test('rejeita status inválido', async ({ request }) => {
