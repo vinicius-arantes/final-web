@@ -1,9 +1,49 @@
-<header>
-  <mat-toolbar>
-    <span>Gestão de TCCs</span>
-  </mat-toolbar>
-</header>
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    #sidenav
+    class="menu"
+    [mode]="celular() ? 'over' : 'side'"
+    [opened]="!celular()"
+  >
+    <div class="marca">
+      <mat-icon>workspace_premium</mat-icon>
+      <span>Gestão de TCCs</span>
+    </div>
+    <nav>
+      <mat-nav-list aria-label="Navegação principal">
+        @for (item of navegacao; track item.rota) {
+          <a
+            mat-list-item
+            [routerLink]="item.rota"
+            routerLinkActive
+            #ativo="routerLinkActive"
+            [activated]="ativo.isActive"
+            [routerLinkActiveOptions]="{ exact: item.rota === '/' }"
+            ariaCurrentWhenActive="page"
+            (click)="fecharSeCelular(sidenav)"
+          >
+            <mat-icon matListItemIcon>{{ item.icone }}</mat-icon>
+            <span matListItemTitle>{{ item.rotulo }}</span>
+          </a>
+        }
+      </mat-nav-list>
+    </nav>
+  </mat-sidenav>
 
-<main>
-  <router-outlet />
-</main>
+  <mat-sidenav-content>
+    <header>
+      <mat-toolbar>
+        @if (celular()) {
+          <button mat-icon-button aria-label="Abrir menu" (click)="sidenav.toggle()">
+            <mat-icon>menu</mat-icon>
+          </button>
+        }
+        <span>Gestão de TCCs</span>
+      </mat-toolbar>
+    </header>
+
+    <main>
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

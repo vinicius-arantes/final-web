@@ -1,0 +1,84 @@
+<div class="barra">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="busca">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>{{ placeholderBusca() }}</mat-label>
+    <input matInput type="search" [value]="termo()" (input)="digitar($event)" data-testid="busca" />
+    @if (termo()) {
+      <button matSuffix mat-icon-button aria-label="Limpar busca" (click)="limparBusca()">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+  <span class="contagem" data-testid="contagem" aria-live="polite">
+    {{ filtrados().length }} {{ filtrados().length === 1 ? 'registro' : 'registros' }}
+  </span>
+</div>
+
+<div class="moldura">
+  @if (carregando()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Carregando" />
+  }
+
+  @if (erro()) {
+    <div class="estado erro" role="alert" data-testid="erro">
+      <mat-icon>error</mat-icon>
+      <span>Não foi possível carregar os dados.</span>
+      <button mat-stroked-button (click)="tentarNovamente.emit()">Tentar novamente</button>
+    </div>
+  } @else {
+    <table
+      mat-table
+      [dataSource]="linhasVisiveis()"
+      [trackBy]="porId"
+      matSort
+      [matSortActive]="ordenacao().active"
+      [matSortDirection]="ordenacao().direction"
+      (matSortChange)="ordenacao.set($event)"
+      [attr.aria-label]="rotulo()"
+    >
+      @for (coluna of colunas(); track coluna.chave) {
+        <ng-container [matColumnDef]="coluna.chave">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            [disabled]="coluna.ordenavel === false"
+          >
+            {{ coluna.titulo }}
+          </th>
+          <td mat-cell *matCellDef="let linha">
+            @if (templates().get(coluna.chave); as tpl) {
+              <ng-container *ngTemplateOutlet="tpl; context: { $implicit: linha }" />
+            } @else {
+              {{ valor(linha, coluna) }}
+            }
+          </td>
+        </ng-container>
+      }
+
+      <tr mat-header-row *matHeaderRowDef="chaves(); sticky: true"></tr>
+      <tr mat-row *matRowDef="let linha; columns: chaves()"></tr>
+
+      <tr class="mat-mdc-row" *matNoDataRow>
+        <td class="mat-mdc-cell estado vazio" [attr.colspan]="chaves().length" data-testid="vazio">
+          @if (carregando()) {
+            Carregando...
+          } @else if (termo()) {
+            Nenhum registro encontrado para "{{ termo() }}".
+          } @else {
+            Nenhum registro cadastrado.
+          }
+        </td>
+      </tr>
+    </table>
+
+    <mat-paginator
+      [length]="filtrados().length"
+      [pageIndex]="pagina()"
+      [pageSize]="tamanho()"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="mudarPagina($event)"
+      showFirstLastButtons
+    />
+  }
+</div>
