@@ -36,11 +36,12 @@ export class LookupService {
 
   private readonly todos: readonly HttpResourceRef<unknown>[] = [this.unidadesRes, this.departamentosRes, this.cursosRes, this.alunosRes, this.professoresRes];
 
-  readonly unidades = computed(() => this.unidadesRes.value());
-  readonly departamentos = computed(() => this.departamentosRes.value());
-  readonly cursos = computed(() => this.cursosRes.value());
-  readonly alunos = computed(() => this.alunosRes.value());
-  readonly professores = computed(() => this.professoresRes.value());
+  // value() LANÇA exceção quando o resource está em erro; por isso o hasValue() antes
+  readonly unidades = computed(() => (this.unidadesRes.hasValue() ? this.unidadesRes.value() : []));
+  readonly departamentos = computed(() => (this.departamentosRes.hasValue() ? this.departamentosRes.value() : []));
+  readonly cursos = computed(() => (this.cursosRes.hasValue() ? this.cursosRes.value() : []));
+  readonly alunos = computed(() => (this.alunosRes.hasValue() ? this.alunosRes.value() : []));
+  readonly professores = computed(() => (this.professoresRes.hasValue() ? this.professoresRes.value() : []));
 
   readonly carregando = computed(() => this.todos.some((r) => r.isLoading()));
   readonly erro = computed(() => this.todos.map((r) => r.error()).find((e) => !!e));

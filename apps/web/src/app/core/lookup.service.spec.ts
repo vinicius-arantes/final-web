@@ -104,6 +104,10 @@ describe('LookupService', () => {
     await TestBed.inject(ApplicationRef).whenStable();
     expect(lookup.erro()).toBeTruthy();
     expect(lookup.pronto()).toBe(false);
+    // Ler os dados em estado de erro não pode lançar exceção (quebraria a tela)
+    expect(lookup.cursos()).toEqual([]);
+    expect(lookup.curso(20)).toBeUndefined();
+    expect(lookup.alunos()).toHaveLength(1);
   });
 
   it('recarregar() busca tudo de novo', async () => {
