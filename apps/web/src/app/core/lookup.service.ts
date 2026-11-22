@@ -1,6 +1,7 @@
 import { httpResource, HttpResourceRef } from '@angular/common/http';
 import { computed, Injectable } from '@angular/core';
 import { API_BASE } from './api/api-resource';
+import { valorSeguro } from './recurso';
 import { Aluno, Curso, Departamento, Id, Professor, Tcc, UnidadeAcademica } from './models';
 
 /** Um TCC com os IDs das FKs resolvidos para nomes, pronto para exibir */
@@ -36,12 +37,11 @@ export class LookupService {
 
   private readonly todos: readonly HttpResourceRef<unknown>[] = [this.unidadesRes, this.departamentosRes, this.cursosRes, this.alunosRes, this.professoresRes];
 
-  // value() LANÇA exceção quando o resource está em erro; por isso o hasValue() antes
-  readonly unidades = computed(() => (this.unidadesRes.hasValue() ? this.unidadesRes.value() : []));
-  readonly departamentos = computed(() => (this.departamentosRes.hasValue() ? this.departamentosRes.value() : []));
-  readonly cursos = computed(() => (this.cursosRes.hasValue() ? this.cursosRes.value() : []));
-  readonly alunos = computed(() => (this.alunosRes.hasValue() ? this.alunosRes.value() : []));
-  readonly professores = computed(() => (this.professoresRes.hasValue() ? this.professoresRes.value() : []));
+  readonly unidades = computed(() => valorSeguro(this.unidadesRes, []));
+  readonly departamentos = computed(() => valorSeguro(this.departamentosRes, []));
+  readonly cursos = computed(() => valorSeguro(this.cursosRes, []));
+  readonly alunos = computed(() => valorSeguro(this.alunosRes, []));
+  readonly professores = computed(() => valorSeguro(this.professoresRes, []));
 
   readonly carregando = computed(() => this.todos.some((r) => r.isLoading()));
   readonly erro = computed(() => this.todos.map((r) => r.error()).find((e) => !!e));

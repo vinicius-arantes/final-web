@@ -14,8 +14,16 @@ export const routes: Routes = [
     title: 'Gestão de TCCs',
   },
   { path: 'tccs', ...emConstrucao('TCCs') },
-  { path: 'alunos', ...emConstrucao('Alunos') },
-  { path: 'professores', ...emConstrucao('Professores') },
+  {
+    path: 'alunos',
+    loadComponent: () => import('./pages/alunos/alunos').then((m) => m.Alunos),
+    title: 'Alunos · Gestão de TCCs',
+  },
+  {
+    path: 'professores',
+    loadComponent: () => import('./pages/professores/professores').then((m) => m.Professores),
+    title: 'Professores · Gestão de TCCs',
+  },
   {
     path: 'cursos',
     loadComponent: () => import('./pages/cursos/cursos').then((m) => m.Cursos),
