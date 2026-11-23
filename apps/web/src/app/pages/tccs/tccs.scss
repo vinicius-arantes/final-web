@@ -1,0 +1,30 @@
+.filtro-status {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.titulo {
+  font-weight: 500;
+}
+
+.detalhe {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+[data-testid='sem-pdf'] {
+  white-space: nowrap;
+}

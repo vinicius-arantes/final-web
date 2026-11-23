@@ -1,0 +1,61 @@
+<div class="cabecalho-pagina">
+  <h1>TCCs</h1>
+  <p>Trabalhos de conclusão de curso. A busca é feita no servidor, por título ou resumo.</p>
+</div>
+
+<mat-chip-listbox
+  class="filtro-status"
+  aria-label="Filtrar por status"
+  [value]="filtroStatus()"
+  (change)="filtrar($event.value)"
+>
+  @for (opcao of opcoesFiltro(); track opcao.valor) {
+    <mat-chip-option [value]="opcao.valor" [attr.data-testid]="'filtro-' + (opcao.valor || 'todos')">
+      {{ opcao.rotulo }} ({{ opcao.total }})
+    </mat-chip-option>
+  }
+</mat-chip-listbox>
+
+<app-tabela
+  rotulo="TCCs"
+  placeholderBusca="Buscar por título ou resumo"
+  [buscaLocal]="false"
+  [colunas]="colunas"
+  [dados]="filtrados()"
+  [carregando]="tccsRes.isLoading() || lookup.carregando()"
+  [erro]="tccsRes.error() ?? lookup.erro()"
+  (busca)="termo.set($event)"
+  (tentarNovamente)="tentarNovamente()"
+>
+  <ng-template appCelula="titulo" let-tcc>
+    <div class="titulo">{{ tcc.titulo }}</div>
+    <div class="detalhe">{{ tcc.tipo_display }} · {{ tcc.idioma_display }}</div>
+  </ng-template>
+
+  <ng-template appCelula="aluno" let-tcc>
+    <div>{{ tcc.alunoNome }}</div>
+    <div class="detalhe">{{ tcc.alunoMatricula }} · {{ tcc.cursoNome }}</div>
+  </ng-template>
+
+  <ng-template appCelula="status" let-tcc>
+    <app-status-badge [status]="tcc.status" />
+  </ng-template>
+
+  <ng-template appCelula="arquivo" let-tcc>
+    @if (tcc.arquivo) {
+      <a
+        class="pdf"
+        [href]="tcc.arquivo"
+        target="_blank"
+        rel="noopener"
+        [attr.aria-label]="'Abrir PDF de ' + tcc.titulo"
+        data-testid="link-pdf"
+      >
+        <mat-icon>picture_as_pdf</mat-icon>
+        <span>PDF</span>
+      </a>
+    } @else {
+      <span class="detalhe" data-testid="sem-pdf">Sem arquivo</span>
+    }
+  </ng-template>
+</app-tabela>
