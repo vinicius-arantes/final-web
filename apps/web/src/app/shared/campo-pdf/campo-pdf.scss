@@ -1,0 +1,47 @@
+.zona {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--mat-sys-outline);
+  border-radius: 12px;
+  transition: background 120ms;
+}
+
+:host(.arrastando) .zona {
+  background: var(--mat-sys-primary-container);
+  border-style: solid;
+}
+
+:host(.invalido) .zona {
+  border-color: var(--mat-sys-error);
+}
+
+.icone {
+  color: var(--mat-sys-primary);
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rotulo {
+  font: var(--mat-sys-title-small);
+}
+
+.nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dica {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}

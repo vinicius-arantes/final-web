@@ -1,0 +1,36 @@
+<div
+  class="zona"
+  (dragover)="aoArrastar($event, true)"
+  (dragleave)="aoArrastar($event, false)"
+  (drop)="aoSoltar($event)"
+>
+  <mat-icon class="icone" aria-hidden="true">picture_as_pdf</mat-icon>
+
+  <div class="info">
+    <span class="rotulo">{{ rotulo() }}</span>
+    @if (arquivo(); as a) {
+      <span class="nome" data-testid="pdf-selecionado">{{ a.name }} · {{ formatarBytes(a.size) }}</span>
+    } @else {
+      <span class="dica">{{ dica() }} Arraste um PDF para cá ou clique em "Selecionar".</span>
+    }
+  </div>
+
+  @if (arquivo()) {
+    <button type="button" mat-button (click)="remover()" [disabled]="desabilitado()">
+      <mat-icon>delete</mat-icon> Remover
+    </button>
+  }
+  <button type="button" mat-stroked-button (click)="escolher()" [disabled]="desabilitado()">
+    <mat-icon>upload_file</mat-icon> {{ arquivo() ? 'Trocar' : 'Selecionar' }}
+  </button>
+
+  <input
+    #input
+    type="file"
+    accept="application/pdf,.pdf"
+    hidden
+    [attr.aria-label]="rotulo()"
+    data-testid="input-pdf"
+    (change)="aoSelecionar($event)"
+  />
+</div>

@@ -1,0 +1,175 @@
+<div class="cabecalho-pagina">
+  <h1>Novo TCC</h1>
+  <p>Cadastre o trabalho, a orientação, a banca e o PDF.</p>
+</div>
+
+@if (lookup.erro()) {
+  <div class="aviso erro" role="alert">
+    <mat-icon>error</mat-icon>
+    Não foi possível carregar alunos e professores.
+    <button mat-stroked-button type="button" (click)="lookup.recarregar()">Tentar novamente</button>
+  </div>
+}
+@if (lookup.carregando()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando alunos e professores" />
+}
+
+<form [formGroup]="form" (ngSubmit)="enviar()" novalidate aria-label="Cadastro de TCC">
+  <fieldset>
+    <legend>Trabalho</legend>
+
+    <mat-form-field appearance="outline" class="inteiro">
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="titulo" maxlength="255" />
+      <mat-error>{{ erro('titulo') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="inteiro">
+      <mat-label>Resumo</mat-label>
+      <textarea matInput formControlName="resumo" rows="5"></textarea>
+      <mat-error>{{ erro('resumo') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="inteiro">
+      <mat-label>Palavras-chave</mat-label>
+      <input matInput formControlName="palavras_chave" maxlength="255" />
+      <mat-hint>Separe por vírgulas.</mat-hint>
+      <mat-error>{{ erro('palavras_chave') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="tipo">
+        @for (t of tipos; track t.valor) {
+          <mat-option [value]="t.valor">{{ t.rotulo }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ erro('tipo') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Idioma</mat-label>
+      <mat-select formControlName="idioma">
+        @for (i of idiomas; track i.valor) {
+          <mat-option [value]="i.valor">{{ i.rotulo }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ erro('idioma') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Semestre de defesa</mat-label>
+      <mat-select formControlName="semestre_letivo_defesa">
+        <mat-option [value]="null">Não definido</mat-option>
+        @for (s of semestres; track s.valor) {
+          <mat-option [value]="s.valor">{{ s.rotulo }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ erro('semestre_letivo_defesa') }}</mat-error>
+    </mat-form-field>
+  </fieldset>
+
+  <fieldset>
+    <legend>Aluno e orientação</legend>
+
+    <mat-form-field appearance="outline" class="inteiro">
+      <mat-label>Aluno</mat-label>
+      <input matInput formControlName="aluno" [matAutocomplete]="autoAluno" placeholder="Digite o nome ou a matrícula" />
+      <mat-icon matSuffix>search</mat-icon>
+      <mat-autocomplete #autoAluno="matAutocomplete" [displayWith]="exibirAluno" requireSelection>
+        @for (a of alunosFiltrados(); track a.id) {
+          <mat-option [value]="a">
+            {{ a.nome }} <span class="secundario">· {{ a.matricula }} · {{ cursoDoAluno(a) }}</span>
+          </mat-option>
+        } @empty {
+          <mat-option disabled>Nenhum aluno encontrado.</mat-option>
+        }
+      </mat-autocomplete>
+      <mat-error>{{ erro('aluno') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Orientador</mat-label>
+      <mat-select formControlName="orientador">
+        @for (p of professores(); track p.id) {
+          <mat-option [value]="p.id">{{ p.nome }} <span class="secundario">· {{ p.depto }}</span></mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ erro('orientador') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Coorientador (opcional)</mat-label>
+      <mat-select formControlName="coorientador" [errorStateMatcher]="erroCoorientador">
+        <mat-option [value]="null">Nenhum</mat-option>
+        @for (p of professores(); track p.id) {
+          <mat-option [value]="p.id">{{ p.nome }} <span class="secundario">· {{ p.depto }}</span></mat-option>
+        }
+      </mat-select>
+      <mat-error>
+        @if (form.hasError('coorientadorIgualOrientador')) {
+          O coorientador deve ser diferente do orientador.
+        } @else {
+          {{ erro('coorientador') }}
+        }
+      </mat-error>
+    </mat-form-field>
+  </fieldset>
+
+  <fieldset>
+    <legend>Banca</legend>
+
+    @for (campo of [
+      { nome: 'presidente', rotulo: 'Presidente' },
+      { nome: 'primeiro_membro', rotulo: '1º membro' },
+      { nome: 'segundo_membro', rotulo: '2º membro' }
+    ]; track campo.nome) {
+      <mat-form-field appearance="outline">
+        <mat-label>{{ campo.rotulo }}</mat-label>
+        <mat-select [formControlName]="campo.nome" [errorStateMatcher]="erroBanca">
+          @for (p of professores(); track p.id) {
+            <mat-option [value]="p.id">{{ p.nome }} <span class="secundario">· {{ p.depto }}</span></mat-option>
+          }
+        </mat-select>
+        <mat-error>
+          @if (form.hasError('bancaRepetida')) {
+            Os membros da banca devem ser diferentes.
+          } @else {
+            {{ erro($any(campo.nome)) }}
+          }
+        </mat-error>
+      </mat-form-field>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Arquivo</legend>
+    <app-campo-pdf
+      class="inteiro"
+      formControlName="arquivo"
+      rotulo="PDF do trabalho (opcional, até 10 MB)"
+      [invalido]="form.controls.arquivo.invalid"
+    />
+    @if (form.controls.arquivo.invalid) {
+      <mat-error class="inteiro" data-testid="erro-pdf">{{ erro('arquivo') }}</mat-error>
+    }
+  </fieldset>
+
+  @if (erroGeral(); as msg) {
+    <div class="aviso erro" role="alert" data-testid="erro-geral">
+      <mat-icon>error</mat-icon> {{ msg }}
+    </div>
+  }
+
+  <div class="acoes">
+    <a mat-button routerLink="/tccs">Cancelar</a>
+    <button mat-flat-button type="submit" [disabled]="enviando()">
+      @if (enviando()) {
+        <mat-spinner diameter="18" />
+      } @else {
+        <mat-icon>save</mat-icon>
+      }
+      {{ enviando() ? 'Salvando...' : 'Cadastrar TCC' }}
+    </button>
+  </div>
+</form>

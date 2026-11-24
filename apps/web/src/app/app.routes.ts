@@ -8,6 +8,11 @@ export const routes: Routes = [
     title: 'Gestão de TCCs',
   },
   {
+    path: 'tccs/novo',
+    loadComponent: () => import('./pages/tcc-form/tcc-form').then((m) => m.TccForm),
+    title: 'Novo TCC · Gestão de TCCs',
+  },
+  {
     path: 'tccs',
     loadComponent: () => import('./pages/tccs/tccs').then((m) => m.Tccs),
     title: 'TCCs · Gestão de TCCs',

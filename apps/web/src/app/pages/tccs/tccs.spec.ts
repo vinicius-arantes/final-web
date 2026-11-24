@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Tcc } from '../../core/models';
 import { responderPendentes } from '../../testing/http';
 import { Tccs } from './tccs';
@@ -52,7 +53,7 @@ describe('Tccs', () => {
   };
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
     fixture = TestBed.createComponent(Tccs);
     http = TestBed.inject(HttpTestingController);
   });
@@ -93,6 +94,12 @@ describe('Tccs', () => {
     chip('2').querySelector<HTMLElement>('button')!.click(); // desmarcar → Todos
     await fixture.whenStable();
     expect(linhas()).toHaveLength(3);
+  });
+
+  it('tem botão para cadastrar um novo TCC', async () => {
+    await responder();
+    const novo = el().querySelector<HTMLAnchorElement>('a[href="/tccs/novo"]');
+    expect(novo?.textContent).toContain('Novo TCC');
   });
 
   it('busca no servidor por título/resumo', async () => {

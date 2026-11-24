@@ -52,3 +52,11 @@ body {
     color: var(--mat-sys-on-surface-variant);
   }
 }
+
+.cabecalho-pagina.com-acao {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}

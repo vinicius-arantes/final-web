@@ -1,6 +1,8 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
+import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { TccsApi } from '../../core/api/tccs-api';
 import { LookupService, TccDetalhado } from '../../core/lookup.service';
@@ -13,7 +15,7 @@ type FiltroStatus = TccStatus | '';
 
 @Component({
   selector: 'app-tccs',
-  imports: [Tabela, CelulaDef, StatusBadge, MatChipsModule, MatIconModule],
+  imports: [Tabela, CelulaDef, StatusBadge, MatChipsModule, MatIconModule, MatButtonModule, RouterLink],
   templateUrl: './tccs.html',
   styleUrl: './tccs.scss',
 })
