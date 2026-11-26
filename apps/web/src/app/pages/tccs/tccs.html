@@ -41,7 +41,22 @@
   </ng-template>
 
   <ng-template appCelula="status" let-tcc>
-    <app-status-badge [status]="tcc.status" />
+    <button
+      type="button"
+      class="botao-status"
+      [matMenuTriggerFor]="menuStatus"
+      [matMenuTriggerData]="{ tcc }"
+      [disabled]="alterando().has(tcc.id)"
+      [attr.aria-label]="'Alterar status de ' + tcc.titulo + ' (atual: ' + tcc.status_display + ')'"
+      data-testid="botao-status"
+    >
+      <app-status-badge [status]="tcc.status" />
+      @if (alterando().has(tcc.id)) {
+        <mat-spinner diameter="14" aria-label="Salvando status" />
+      } @else {
+        <mat-icon aria-hidden="true">arrow_drop_down</mat-icon>
+      }
+    </button>
   </ng-template>
 
   <ng-template appCelula="arquivo" let-tcc>
@@ -62,3 +77,22 @@
     }
   </ng-template>
 </app-tabela>
+
+<mat-menu #menuStatus="matMenu" aria-label="Novo status">
+  <ng-template matMenuContent let-tcc="tcc">
+    @for (opcao of opcoesStatus; track opcao.valor) {
+      <button
+        mat-menu-item
+        role="menuitemradio"
+        [attr.aria-checked]="opcao.valor === tcc.status"
+        [disabled]="opcao.valor === tcc.status"
+        (click)="alterarStatus(tcc, opcao.valor)"
+      >
+        <app-status-badge [status]="opcao.valor" />
+        @if (opcao.valor === tcc.status) {
+          <span class="atual">(atual)</span>
+        }
+      </button>
+    }
+  </ng-template>
+</mat-menu>

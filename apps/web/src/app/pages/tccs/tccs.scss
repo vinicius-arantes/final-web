@@ -28,3 +28,40 @@
 [data-testid='sem-pdf'] {
   white-space: nowrap;
 }
+
+.botao-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+
+  &:hover:not(:disabled) app-status-badge {
+    filter: brightness(0.95);
+    box-shadow: 0 0 0 1px currentColor inset;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+
+  mat-icon {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+// O menu é renderizado num overlay fora do componente
+::ng-deep .mat-mdc-menu-item .atual {
+  margin-left: 8px;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}

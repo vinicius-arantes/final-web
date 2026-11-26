@@ -28,7 +28,8 @@ const ICONES: Record<TccStatus, string> = {
       font: var(--mat-sys-label-medium);
       white-space: nowrap;
     }
-    mat-icon { font-size: 16px; width: 16px; height: 16px; }
+    /* :host na frente vence os estilos de ícone do mat-menu-item quando o badge está num menu */
+    :host .mat-icon { font-size: 16px; width: 16px; height: 16px; margin: 0; color: inherit; }
     :host([data-status='0']) { background: #eceff1; color: #37474f; }
     :host([data-status='1']) { background: #e3f2fd; color: #0d47a1; }
     :host([data-status='2']) { background: #e8f5e9; color: #1b5e20; }
