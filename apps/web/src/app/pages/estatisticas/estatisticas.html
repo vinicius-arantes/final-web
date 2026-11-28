@@ -1,0 +1,102 @@
+<div class="cabecalho-pagina com-acao">
+  <div>
+    <h1>Estatísticas</h1>
+    <p>Panorama dos TCCs cadastrados.</p>
+  </div>
+  <button
+    mat-stroked-button
+    type="button"
+    data-testid="atualizar"
+    [disabled]="estatisticasRes.isLoading()"
+    (click)="estatisticasRes.reload()"
+  >
+    <mat-icon>refresh</mat-icon>
+    Atualizar
+  </button>
+</div>
+
+@if (estatisticasRes.error()) {
+  <mat-card appearance="outlined" class="aviso erro" data-testid="erro">
+    <mat-icon>error</mat-icon>
+    <span>Não foi possível carregar as estatísticas.</span>
+    <button mat-button type="button" (click)="estatisticasRes.reload()">Tentar novamente</button>
+  </mat-card>
+} @else if (!series()) {
+  <div class="aviso" data-testid="carregando" role="status">
+    <mat-spinner diameter="24" />
+    <span>Carregando estatísticas...</span>
+  </div>
+} @else if (vazio()) {
+  <mat-card appearance="outlined" class="aviso" data-testid="vazio">
+    <mat-icon>insights</mat-icon>
+    <span>Nenhum TCC cadastrado ainda.</span>
+    <a mat-button routerLink="/tccs/novo">Cadastrar o primeiro</a>
+  </mat-card>
+} @else {
+  @let s = series()!;
+
+  <section class="indicadores" aria-label="Indicadores">
+    @for (ind of indicadores(); track ind.id) {
+      <mat-card appearance="outlined" class="indicador" [attr.data-testid]="'indicador-' + ind.id">
+        <mat-icon aria-hidden="true">{{ ind.icone }}</mat-icon>
+        <div>
+          <div class="rotulo">{{ ind.rotulo }}</div>
+          <div class="valor" data-testid="valor">{{ ind.valor }}</div>
+          @if (ind.detalhe) {
+            <div class="detalhe">{{ ind.detalhe }}</div>
+          }
+        </div>
+      </mat-card>
+    }
+  </section>
+
+  <div class="graficos" [class.recarregando]="estatisticasRes.isLoading()">
+    <app-grafico-barras titulo="Por status" [serie]="s.status" [cores]="coresStatus" rotuloCategoria="Status" data-testid="grafico-status" />
+    <app-grafico-barras titulo="Por tipo" [serie]="s.tipo" rotuloCategoria="Tipo" data-testid="grafico-tipo" />
+
+    <app-grafico-barras
+      class="largo"
+      titulo="Por semestre de defesa"
+      [descricao]="semSemestre() ? semSemestre() + ' TCC(s) sem semestre informado não aparecem aqui.' : ''"
+      orientacao="vertical"
+      [serie]="s.semestre"
+      rotuloCategoria="Semestre"
+      data-testid="grafico-semestre"
+    />
+
+    <app-grafico-barras titulo="Por idioma" [serie]="s.idioma" rotuloCategoria="Idioma" data-testid="grafico-idioma" />
+    <app-grafico-barras titulo="Por curso do aluno" [serie]="s.curso" rotuloCategoria="Curso" data-testid="grafico-curso" />
+
+    <app-grafico-barras
+      titulo="Por unidade acadêmica"
+      descricao="Unidade do departamento do orientador"
+      [serie]="s.unidade"
+      rotuloCategoria="Unidade acadêmica"
+      data-testid="grafico-unidade"
+    />
+    <app-grafico-barras
+      titulo="Por departamento"
+      descricao="Departamento do orientador"
+      [serie]="s.departamento"
+      rotuloCategoria="Departamento"
+      data-testid="grafico-departamento"
+    />
+
+    <app-grafico-barras
+      titulo="Orientadores"
+      descricao="TCCs orientados por professor"
+      [serie]="s.orientador"
+      [limite]="limitePessoas"
+      rotuloCategoria="Professor"
+      data-testid="grafico-orientador"
+    />
+    <app-grafico-barras
+      titulo="Coorientadores"
+      descricao="TCCs coorientados por professor"
+      [serie]="s.coorientador"
+      [limite]="limitePessoas"
+      rotuloCategoria="Professor"
+      data-testid="grafico-coorientador"
+    />
+  </div>
+}

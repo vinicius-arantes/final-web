@@ -1,0 +1,62 @@
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  color: var(--mat-sys-on-surface-variant);
+
+  &.erro {
+    color: var(--mat-sys-error);
+  }
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.indicador {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+
+  > .mat-icon {
+    color: var(--mat-sys-primary);
+  }
+
+  .rotulo {
+    font: var(--mat-sys-label-large);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .valor {
+    font: var(--mat-sys-display-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    margin: 4px 0;
+  }
+
+  .detalhe {
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  transition: opacity 150ms;
+
+  &.recarregando {
+    opacity: 0.6;
+  }
+
+  .largo {
+    grid-column: 1 / -1;
+  }
+}

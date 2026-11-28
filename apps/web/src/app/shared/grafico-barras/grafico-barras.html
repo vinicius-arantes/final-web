@@ -1,0 +1,76 @@
+<mat-card appearance="outlined" class="cartao" role="region" [attr.aria-labelledby]="idTitulo">
+  <div class="topo">
+    <div>
+      <h2 [id]="idTitulo">{{ titulo() }}</h2>
+      @if (descricao()) {
+        <p class="descricao">{{ descricao() }}</p>
+      }
+    </div>
+
+    @if (!vazia()) {
+      <mat-button-toggle-group
+        hideSingleSelectionIndicator
+        [value]="modo()"
+        (change)="modo.set($event.value)"
+        [attr.aria-label]="'Visualização de ' + titulo()"
+      >
+        <mat-button-toggle value="grafico" aria-label="Gráfico" data-testid="modo-grafico">
+          <mat-icon>bar_chart</mat-icon>
+        </mat-button-toggle>
+        <mat-button-toggle value="tabela" aria-label="Tabela" data-testid="modo-tabela">
+          <mat-icon>table_rows</mat-icon>
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    }
+  </div>
+
+  @if (vazia()) {
+    <p class="vazio" data-testid="grafico-vazio">Nenhum dado para exibir.</p>
+  } @else if (modo() === 'grafico') {
+    <div class="area" [style.height.px]="altura()">
+      <canvas
+        baseChart
+        type="bar"
+        role="img"
+        [attr.aria-label]="descricaoAcessivel()"
+        [data]="dados()"
+        [options]="opcoes()"
+        [plugins]="plugins"
+      ></canvas>
+    </div>
+    @if (visiveis().ocultos) {
+      <p class="nota" data-testid="nota-ocultos">
+        Mostrando os {{ visiveis().itens.length }} primeiros de {{ serie().length }}. Veja todos na tabela.
+      </p>
+    }
+  } @else {
+    <div class="tabela-rolagem">
+      <table data-testid="tabela-grafico">
+        <caption class="cdk-visually-hidden">{{ titulo() }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ rotuloCategoria() }}</th>
+            <th scope="col" class="num">TCCs</th>
+            <th scope="col" class="num">%</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of serie(); track item.rotulo) {
+            <tr>
+              <th scope="row">{{ item.rotulo }}</th>
+              <td class="num">{{ formatar(item.valor) }}</td>
+              <td class="num">{{ percentual(item.valor) }}</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Total</th>
+            <td class="num">{{ formatar(total()) }}</td>
+            <td class="num"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  }
+</mat-card>

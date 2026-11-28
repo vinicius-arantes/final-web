@@ -8,6 +8,7 @@ export interface ItemNavegacao {
 export const NAVEGACAO: readonly ItemNavegacao[] = [
   { rota: '/', rotulo: 'Início', icone: 'home' },
   { rota: '/tccs', rotulo: 'TCCs', icone: 'description' },
+  { rota: '/estatisticas', rotulo: 'Estatísticas', icone: 'insights' },
   { rota: '/alunos', rotulo: 'Alunos', icone: 'school' },
   { rota: '/professores', rotulo: 'Professores', icone: 'person' },
   { rota: '/cursos', rotulo: 'Cursos', icone: 'menu_book' },

@@ -18,6 +18,11 @@ export const routes: Routes = [
     title: 'TCCs · Gestão de TCCs',
   },
   {
+    path: 'estatisticas',
+    loadComponent: () => import('./pages/estatisticas/estatisticas').then((m) => m.Estatisticas),
+    title: 'Estatísticas · Gestão de TCCs',
+  },
+  {
     path: 'alunos',
     loadComponent: () => import('./pages/alunos/alunos').then((m) => m.Alunos),
     title: 'Alunos · Gestão de TCCs',
